@@ -18,7 +18,10 @@ class Import(WMagicMacro):
         def get_filename_from_module_name(self, module_name):
             filename = f'{str(module_name)}.w'
             import os.path
-            fullpath = os.path.join(os.getcwd(), filename)
+            src_path = os.getenv('WODEHOUSEPATH')
+            if not src_path:
+                src_path = os.getcwd()
+            fullpath = os.path.join(src_path, filename)
             return fullpath
 
         def load(self, module_name):
