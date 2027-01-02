@@ -166,9 +166,10 @@ def read_string(s):
                     (if (eq (peek s) "\"")
                         (let (ch2 (get_next_char s))
                             (if (eq (peek s) "\"")
-                                '()
-                                (+ ("\"" "\"") (read_tstring_char s))))
-                        (+ ("\"") (read_tstring_char s)))
+                                (let (ch2 (get_next_char s))
+                                    '())
+                                (+ '("\"" "\"") (read_tstring_char s))))
+                        (+ '("\"") (read_tstring_char s)))
                     (cons
                         (if (eq ch "\\")
                             (if (not (has_chars s))
